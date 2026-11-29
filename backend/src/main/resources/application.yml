@@ -1,0 +1,14 @@
+server:
+  port: 8080
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/isport
+    username: postgres
+    password: change_me
+  jpa:
+    hibernate:
+      ddl-auto: update
+app:
+  jwt:
+    secret: change_me_with_a_long_random_string
+    expiration-ms: 86400000
