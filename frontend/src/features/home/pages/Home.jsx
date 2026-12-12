@@ -1,0 +1,175 @@
+import { useState } from "react";
+import { useApi } from "../../../shared/hooks/useApi";
+import { HOME_ROUTES } from "../homeRoutes";
+import { getRecentEvents, getEventDetails, joinEvent } from "../api/homeApi";
+import { useHomeAuth } from "../hooks/useHomeAuth";
+import { describeJoinError } from "../utils/joinErrors";
+import HomeHeader from "../components/HomeHeader";
+import HomeNav from "../components/HomeNav";
+import ImagePlaceholder from "../components/ImagePlaceholder";
+import EventCard from "../components/EventCard";
+import "../home.css";
+
+const NO_JOIN = { pending: false, kind: "", message: "" };
+
+// `onNavigate(destination)` est fourni par l'application (voir homeRoutes.js)
+function Home(props) {
+  const { status, expire } = useHomeAuth();
+  const isAuthenticated = status === "authenticated";
+  const isVisitor = status === "visitor";
+
+  function navigate(destination) {
+    if (props.onNavigate) props.onNavigate(destination);
+  }
+
+  // Éléments de navigation : les visiteurs sont renvoyés vers l'inscription
+  function handleNavSelect(key) {
+    if (status === "loading") return;
+    if (key === HOME_ROUTES.home) return navigate(HOME_ROUTES.home);
+    navigate(isAuthenticated ? HOME_ROUTES[key] : HOME_ROUTES.register);
+  }
+
+  const recent = useApi(getRecentEvents);
+  const [openId, setOpenId] = useState(null); // une seule carte ouverte à la fois
+  const [detailsById, setDetailsById] = useState({}); // { [id]: { loading, error, data } }
+  const [joinById, setJoinById] = useState({}); // { [id]: { pending, kind, message } }
+
+  function patchDetails(id, patch) {
+    setDetailsById((all) => ({ ...all, [id]: { ...all[id], ...patch } }));
+  }
+
+  function patchJoin(id, patch) {
+    setJoinById((all) => ({ ...all, [id]: { ...(all[id] || NO_JOIN), ...patch } }));
+  }
+
+  // Lecture des détails auprès du backend. Retourne true si la lecture a réussi.
+  async function loadDetails(id) {
+    patchDetails(id, { loading: true, error: null });
+    try {
+      const data = await getEventDetails(id);
+      patchDetails(id, { loading: false, data });
+      return true;
+    } catch (err) {
+      if (err.status === 401) {
+        expire();
+        setOpenId(null);
+        return false;
+      }
+      patchDetails(id, { loading: false, error: err });
+      return false;
+    }
+  }
+
+  function handleToggle(id) {
+    if (status === "loading") return;
+    // Visiteur : aucun détail protégé n'est demandé, on invite à s'inscrire
+    if (!isAuthenticated) {
+      navigate(HOME_ROUTES.register);
+      return;
+    }
+    if (openId === id) {
+      setOpenId(null);
+      return;
+    }
+    setOpenId(id);
+    patchJoin(id, NO_JOIN);
+    loadDetails(id);
+  }
+
+  async function handleJoin(id) {
+    if (!isAuthenticated) {
+      navigate(HOME_ROUTES.register);
+      return;
+    }
+    if (joinById[id] && joinById[id].pending) return; // anti double-clic
+
+    patchJoin(id, { pending: true, kind: "", message: "" });
+    try {
+      await joinEvent(id);
+    } catch (err) {
+      const problem = describeJoinError(err);
+      patchJoin(id, { pending: false, kind: problem.kind, message: problem.text });
+      if (problem.kind === "auth") {
+        expire();
+        setOpenId(null);
+      } else if (problem.refresh) {
+        loadDetails(id); // relit l'état réel (complet, déjà inscrit, annulé...)
+      }
+      return;
+    }
+
+    // Succès confirmé par le backend : les compteurs viennent du serveur, pas d'un calcul local
+    const refreshed = await loadDetails(id);
+    if (!refreshed) {
+      patchDetails(id, { data: { ...(detailsById[id] && detailsById[id].data), participating: true } });
+    }
+    patchJoin(id, {
+      pending: false,
+      kind: "success",
+      message: refreshed
+        ? "Inscription confirmée !"
+        : "Inscription confirmée, mais les places n'ont pas pu être actualisées.",
+    });
+  }
+
+  const events = recent.data || [];
+
+  return (
+    <div className="home-page">
+      <HomeHeader
+        isVisitor={isVisitor}
+        onLogin={() => navigate(HOME_ROUTES.login)}
+        onRegister={() => navigate(HOME_ROUTES.register)}
+      />
+      <HomeNav onSelect={handleNavSelect} />
+
+      <main className="content-band">
+        <div className="home">
+          <ImagePlaceholder slot="main-image-1" className="home__image" />
+
+          <section className="home__events" aria-labelledby="recent-events-title">
+            <h2 id="recent-events-title" className="section-title">
+              RECENT EVENTS
+            </h2>
+
+            {recent.loading ? (
+              <p className="state-box" role="status">Chargement...</p>
+            ) : recent.error ? (
+              <div className="state-box state-box--error" role="alert">
+                <p>
+                  {recent.error.status
+                    ? "Une erreur est survenue. Veuillez réessayer."
+                    : "Le serveur ne répond pas."}
+                </p>
+                <button type="button" className="btn btn--primary" onClick={recent.reload}>
+                  Réessayer
+                </button>
+              </div>
+            ) : events.length === 0 ? (
+              <p className="state-box">Aucun événement récent pour le moment.</p>
+            ) : (
+              <div className="event-list">
+                {events.map((e) => (
+                  <EventCard
+                    key={e.id}
+                    event={e}
+                    open={openId === e.id}
+                    details={detailsById[e.id]}
+                    join={joinById[e.id] || NO_JOIN}
+                    onToggle={() => handleToggle(e.id)}
+                    onJoin={() => handleJoin(e.id)}
+                    onRetry={() => loadDetails(e.id)}
+                  />
+                ))}
+              </div>
+            )}
+          </section>
+        </div>
+      </main>
+
+      <footer className="site-footer">© iSport</footer>
+    </div>
+  );
+}
+
+export default Home;
