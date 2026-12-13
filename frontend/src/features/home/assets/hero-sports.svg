@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#0B0F1A"/><stop offset=".6" stop-color="#14204A"/><stop offset="1" stop-color="#0B0F1A"/></linearGradient>
+    <radialGradient id="gv" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#C6F432" stop-opacity=".5"/><stop offset="1" stop-color="#C6F432" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gf" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FF4D2E" stop-opacity=".55"/><stop offset="1" stop-color="#FF4D2E" stop-opacity="0"/></radialGradient>
+    <radialGradient id="ball" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C5CCE0"/></radialGradient>
+    <radialGradient id="bask" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FF7A55"/><stop offset="1" stop-color="#E03A1B"/></radialGradient>
+    <radialGradient id="tenn" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#E4FF7A"/><stop offset="1" stop-color="#B5E01E"/></radialGradient>
+    <clipPath id="c1"><circle cx="240" cy="200" r="128"/></clipPath>
+    <clipPath id="c2"><circle cx="130" cy="470" r="104"/></clipPath>
+    <clipPath id="c3"><circle cx="300" cy="610" r="70"/></clipPath>
+  </defs>
+  <rect width="400" height="700" fill="url(#bg)"/>
+  <circle cx="330" cy="70" r="230" fill="url(#gv)"/>
+  <circle cx="40" cy="640" r="260" fill="url(#gf)"/>
+  <!-- bandes diagonales -->
+  <g fill="#C6F432" fill-opacity=".09">
+    <polygon points="-40,330 460,90 460,150 -40,390"/>
+    <polygon points="-40,430 460,190 460,215 -40,455"/>
+  </g>
+  <!-- lignes de terrain -->
+  <g fill="none" stroke="#C6F432" stroke-opacity=".28" stroke-width="2.5">
+    <circle cx="200" cy="350" r="170"/><line x1="0" y1="350" x2="400" y2="350"/>
+  </g>
+  <!-- trajectoire -->
+  <path d="M240 330 C 300 420, 120 400, 135 470" fill="none" stroke="#F5F7FA" stroke-opacity=".5" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>
+  <path d="M130 575 C 150 660, 260 650, 290 610" fill="none" stroke="#F5F7FA" stroke-opacity=".5" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>
+  <!-- ballon de football -->
+  <ellipse cx="250" cy="352" rx="100" ry="14" fill="#000" fill-opacity=".35"/>
+  <circle cx="240" cy="200" r="128" fill="url(#ball)"/>
+  <g clip-path="url(#c1)">
+    <g fill="#0B0F1A"><polygon points="240.0,160.0 278.0,187.6 263.5,232.4 216.5,232.4 202.0,187.6"/><polygon points="240.0,108.0 205.8,83.1 218.8,42.9 261.2,42.9 274.2,83.1"/><polygon points="327.5,171.6 340.6,131.3 382.9,131.3 396.0,171.6 361.7,196.4"/><polygon points="294.1,274.4 336.4,274.4 349.5,314.7 315.2,339.6 281.0,314.7"/><polygon points="185.9,274.4 199.0,314.7 164.8,339.6 130.5,314.7 143.6,274.4"/><polygon points="152.5,171.6 118.3,196.4 84.0,171.6 97.1,131.3 139.4,131.3"/></g>
+    <g stroke="#0B0F1A" stroke-width="4" stroke-linecap="round"><line x1="240.0" y1="160.0" x2="240.0" y2="72.0"/><line x1="278.0" y1="187.6" x2="361.7" y2="160.4"/><line x1="263.5" y1="232.4" x2="315.2" y2="303.6"/><line x1="216.5" y1="232.4" x2="164.8" y2="303.6"/><line x1="202.0" y1="187.6" x2="118.3" y2="160.4"/></g>
+  </g>
+  <circle cx="240" cy="200" r="128" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>
+  <!-- ballon de basket -->
+  <circle cx="130" cy="470" r="104" fill="url(#bask)"/>
+  <g clip-path="url(#c2)" fill="none" stroke="#0B0F1A" stroke-width="5" stroke-linecap="round">
+    <line x1="130" y1="360" x2="130" y2="580"/><line x1="20" y1="470" x2="240" y2="470"/>
+    <path d="M60 372 C 110 430, 110 510, 60 568"/><path d="M200 372 C 150 430, 150 510, 200 568"/>
+  </g>
+  <!-- balle de tennis -->
+  <circle cx="300" cy="610" r="70" fill="url(#tenn)"/>
+  <g clip-path="url(#c3)" fill="none" stroke="#F5F7FA" stroke-width="6" stroke-linecap="round">
+    <path d="M236 570 C 280 600, 280 640, 236 668"/><path d="M366 552 C 322 584, 322 632, 366 662"/>
+  </g>
+  <!-- étoiles -->
+  <g fill="#F5F7FA" fill-opacity=".55"><circle cx="46" cy="60" r="2.4"/><circle cx="110" cy="120" r="1.8"/><circle cx="360" cy="330" r="2.2"/><circle cx="30" cy="300" r="1.8"/><circle cx="372" cy="470" r="2"/></g>
+</svg>

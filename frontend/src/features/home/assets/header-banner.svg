@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 140" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B0F1A"/><stop offset=".55" stop-color="#101A38"/><stop offset="1" stop-color="#0B0F1A"/>
+    </linearGradient>
+    <radialGradient id="gv" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#EAF2FF" stop-opacity=".38"/><stop offset="1" stop-color="#EAF2FF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gf" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FF4D2E" stop-opacity=".5"/><stop offset="1" stop-color="#FF4D2E" stop-opacity="0"/></radialGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="1600" height="140" fill="url(#bg)"/>
+  <!-- projecteurs -->
+  <ellipse cx="260" cy="0" rx="340" ry="170" fill="url(#gv)"/>
+  <ellipse cx="1340" cy="0" rx="360" ry="170" fill="url(#gf)"/>
+  <polygon points="236,0 284,0 470,140 60,140" fill="url(#beam)"/>
+  <polygon points="1316,0 1364,0 1560,140 1130,140" fill="url(#beam)"/>
+  <!-- tracé du terrain -->
+  <g fill="none" stroke="#C6F432" stroke-opacity=".38" stroke-width="2.5">
+    <line x1="800" y1="0" x2="800" y2="140"/>
+    <circle cx="800" cy="70" r="62"/>
+    <circle cx="800" cy="70" r="5" fill="#C6F432" fill-opacity=".5"/>
+    <rect x="-4" y="22" width="150" height="96"/>
+    <rect x="-4" y="48" width="58" height="44"/>
+    <path d="M146 52 A34 34 0 0 1 146 88"/>
+    <rect x="1454" y="22" width="150" height="96"/>
+    <rect x="1546" y="48" width="58" height="44"/>
+    <path d="M1454 52 A34 34 0 0 0 1454 88"/>
+  </g>
+  <!-- traits de vitesse -->
+  <g stroke-linecap="round" stroke-width="5">
+    <line x1="520" y1="104" x2="700" y2="44" stroke="#FF4D2E" stroke-opacity=".75"/>
+    <line x1="560" y1="122" x2="680" y2="82" stroke="#C6F432" stroke-opacity=".75"/>
+    <line x1="900" y1="38" x2="1060" y2="92" stroke="#C6F432" stroke-opacity=".6"/>
+    <line x1="940" y1="20" x2="1020" y2="47" stroke="#FF4D2E" stroke-opacity=".7"/>
+  </g>
+  <!-- lumières du public -->
+  <g fill="#F5F7FA">
+    <circle cx="120" cy="18" r="2" fill-opacity=".6"/><circle cx="410" cy="30" r="1.6" fill-opacity=".5"/>
+    <circle cx="640" cy="16" r="2" fill-opacity=".6"/><circle cx="1010" cy="14" r="1.8" fill-opacity=".55"/>
+    <circle cx="1190" cy="34" r="1.6" fill-opacity=".5"/><circle cx="1480" cy="20" r="2" fill-opacity=".6"/>
+    <circle cx="300" cy="120" r="1.6" fill-opacity=".4"/><circle cx="1260" cy="118" r="1.8" fill-opacity=".4"/>
+  </g>
+</svg>
