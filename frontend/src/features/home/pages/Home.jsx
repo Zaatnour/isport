@@ -8,6 +8,7 @@ import HomeHeader from "../components/HomeHeader";
 import HomeNav from "../components/HomeNav";
 import ImagePlaceholder from "../components/ImagePlaceholder";
 import EventCard from "../components/EventCard";
+import heroImage from "../assets/hero-sports.svg";
 import "../home.css";
 
 const NO_JOIN = { pending: false, kind: "", message: "" };
@@ -114,6 +115,13 @@ function Home(props) {
 
   const events = recent.data || [];
 
+  // Reflet lumineux qui suit la souris sur l'image (aucun re-rendu React : variables CSS)
+  function handleHeroMove(e) {
+    const box = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--mx", `${e.clientX - box.left}px`);
+    e.currentTarget.style.setProperty("--my", `${e.clientY - box.top}px`);
+  }
+
   return (
     <div className="home-page">
       <HomeHeader
@@ -125,7 +133,10 @@ function Home(props) {
 
       <main className="content-band">
         <div className="home">
-          <ImagePlaceholder slot="main-image-1" className="home__image" />
+          <div className="home__hero" onPointerMove={handleHeroMove}>
+            <ImagePlaceholder slot="main-image-1" src={heroImage} className="home__image" />
+            <span className="home__hero-glow" aria-hidden="true" />
+          </div>
 
           <section className="home__events" aria-labelledby="recent-events-title">
             <h2 id="recent-events-title" className="section-title">
@@ -133,7 +144,12 @@ function Home(props) {
             </h2>
 
             {recent.loading ? (
-              <p className="state-box" role="status">Chargement...</p>
+              <div className="event-list" aria-busy="true">
+                <span className="sr-only" role="status">Chargement...</span>
+                {[0, 1, 2, 3].map((n) => (
+                  <div key={n} className="skeleton event-skeleton" style={{ "--i": n }} aria-hidden="true" />
+                ))}
+              </div>
             ) : recent.error ? (
               <div className="state-box state-box--error" role="alert">
                 <p>
@@ -149,9 +165,10 @@ function Home(props) {
               <p className="state-box">Aucun événement récent pour le moment.</p>
             ) : (
               <div className="event-list">
-                {events.map((e) => (
+                {events.map((e, index) => (
                   <EventCard
                     key={e.id}
+                    index={index}
                     event={e}
                     open={openId === e.id}
                     details={detailsById[e.id]}
