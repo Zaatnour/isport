@@ -16,3 +16,8 @@ export function getDiscoverEvents() {
 export function joinEvent(eventId) {
   return apiFetch(`/participations/${eventId}/join`, { method: "POST" });
 }
+
+// POST /api/participations/{eventId}/leave (contrat supposé, symétrique de /join)
+export function leaveEvent(eventId) {
+  return apiFetch(`/participations/${eventId}/leave`, { method: "POST" });
+}

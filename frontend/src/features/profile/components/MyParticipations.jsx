@@ -1,12 +1,13 @@
 import Event from "../../event/components/Event";
 import AsyncContent from "../../../shared/components/AsyncContent";
 
+// « Événements à participer » : ouvre la page de détail de l'événement au clic.
 function MyParticipations(props) {
   const events = props.events || [];
 
   return (
     <section>
-      <h2>Mes participations</h2>
+      <h2>Événements à participer</h2>
 
       <AsyncContent loading={props.loading} error={props.error} onRetry={props.onRetry}>
         {events.length === 0 ? (
