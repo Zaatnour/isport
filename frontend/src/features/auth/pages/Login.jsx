@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { login } from "../api/authApi";
+import AuthShell from "../components/AuthShell";
 
-const EMAIL_ERROR = "Incorrect email or this account does not exist.";
-const PASSWORD_ERROR = "Incorrect password. Please try again.";
+const EMAIL_ERROR = "E-mail incorrect ou compte inexistant.";
+const PASSWORD_ERROR = "Mot de passe incorrect. Veuillez réessayer.";
 
 function Login(props) {
   const [email, setEmail] = useState("");
@@ -41,21 +42,25 @@ function Login(props) {
 
       // Réponse d'erreur inattendue (ni email ni mot de passe)
       if (!newErrors.email && !newErrors.password) {
-        newErrors.server = "Login failed. Please try again.";
+        newErrors.server = "Échec de la connexion. Veuillez réessayer.";
       }
       setErrors(newErrors);
-    } catch (err) {
-      setErrors({ server: "The server is not responding." });
+    } catch {
+      setErrors({ server: "Le serveur ne répond pas." });
     }
   }
 
   return (
-    <div>
-      <h2>Login</h2>
-
+    <AuthShell
+      title="SE CONNECTER"
+      switchText="Pas encore de compte ?"
+      switchLabel="Créer un compte"
+      onSwitch={() => props.onNavigate("register")}
+      onHome={() => props.onNavigate("home")}
+    >
       <form onSubmit={handleSubmit} noValidate>
         <div>
-          <label htmlFor="email">Email</label>
+          <label htmlFor="email">E-mail</label>
           <input
             type="email"
             id="email"
@@ -66,7 +71,7 @@ function Login(props) {
         </div>
 
         <div>
-          <label htmlFor="password">Password</label>
+          <label htmlFor="password">Mot de passe</label>
           <input
             type="password"
             id="password"
@@ -78,9 +83,9 @@ function Login(props) {
 
         {errors.server && <p>{errors.server}</p>}
 
-        <button type="submit">Login</button>
+        <button type="submit" className="btn btn--primary">SE CONNECTER</button>
       </form>
-    </div>
+    </AuthShell>
   );
 }
 

@@ -20,6 +20,7 @@ export async function apiFetch(path, options = {}) {
   if (!response.ok) {
     const error = new Error("Request failed");
     error.status = response.status;
+    error.data = await response.json().catch(() => null); // corps d'erreur du backend (ex. { code })
     throw error;
   }
 

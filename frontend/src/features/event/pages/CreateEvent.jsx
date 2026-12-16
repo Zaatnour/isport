@@ -1,10 +1,11 @@
 import EventForm from "../components/EventForm";
 
-function CreateEvent() {
+// Page ORGANISER : formulaire de création d'un événement.
+function CreateEvent(props) {
   return (
     <section>
       <h1>Créer un événement</h1>
-      <EventForm />
+      <EventForm onNavigate={props.onNavigate} />
     </section>
   );
 }

@@ -1,12 +1,7 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import LocationPicker from "./LocationPicker";
 import { createEvent } from "../api/eventApi";
-
-const SPORTS = [
-  "Football", "Basketball", "Tennis", "Volleyball",
-  "Running", "Handball", "Natation", "Cyclisme", "Padel",
-];
+import { SPORTS } from "../../../shared/constants/sports";
 
 // Accepte "36.8065, 10.1815" (format copié depuis Google Maps)
 function parseCoords(text) {
@@ -25,9 +20,7 @@ function aujourdhui() {
   return `${d.getFullYear()}-${mois}-${jour}`;
 }
 
-function EventForm() {
-  const navigate = useNavigate();
-
+function EventForm(props) {
   const [title, setTitle] = useState("");
   const [sport, setSport] = useState("");
   const [date, setDate] = useState("");
@@ -88,9 +81,14 @@ function EventForm() {
     try {
       await createEvent(data);
       alert("Événement créé avec succès !");
-      navigate("/");
+      props.onNavigate("events");
     } catch (error) {
-      setErrors({ serveur: "Le serveur ne répond pas ou a refusé la création" });
+      setErrors({
+        serveur:
+          error && error.status === 401
+            ? "Votre session a expiré. Veuillez vous reconnecter."
+            : "Le serveur ne répond pas ou a refusé la création",
+      });
     }
   }
 
@@ -173,7 +171,7 @@ function EventForm() {
 
       {errors.serveur && <p>{errors.serveur}</p>}
 
-      <button type="submit">Create Event</button>
+      <button type="submit" className="btn btn--primary">Créer l'événement</button>
     </form>
   );
 }

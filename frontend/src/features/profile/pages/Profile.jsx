@@ -1,78 +1,73 @@
-import { useState } from "react";
 import { useApi } from "../../../shared/hooks/useApi";
 import AsyncContent from "../../../shared/components/AsyncContent";
 import { getProfile } from "../api/profileApi";
-import {
-  getMyParticipations,
-  getDiscoverEvents,
-} from "../../participation/api/participationApi";
+import { getMyParticipations } from "../../participation/api/participationApi";
+import { getFavoriteSports } from "../../preferences/api/preferencesApi";
 import ProfilePhoto from "../components/ProfilePhoto";
 import ProfileStats from "../components/ProfileStats";
 import MyParticipations from "../components/MyParticipations";
-import DiscoverEvents from "../components/DiscoverEvents";
-import EventDetails from "../components/EventDetails";
+import PasswordForm from "../components/PasswordForm";
+import FavoriteSports from "../../preferences/components/FavoriteSports";
 
-function Profile() {
+// Page PROFIL : informations personnelles, photo, sports préférés, statistiques,
+// événements auxquels l'utilisateur participe et accès à l'historique.
+function Profile(props) {
   const profile = useApi(getProfile);
   const participations = useApi(getMyParticipations);
-  const discover = useApi(getDiscoverEvents);
-  const [selectedEvent, setSelectedEvent] = useState(null);
+  const favorites = useApi(getFavoriteSports);
 
-  // Après avoir rejoint un événement : statistiques et deux listes changent
-  function handleJoined() {
-    setSelectedEvent(null);
-    profile.reload();
-    participations.reload();
-    discover.reload();
-  }
+  const favoriteSports = favorites.data || [];
 
   return (
     <div>
       <h1>Mon profil</h1>
 
-      <AsyncContent
-        loading={profile.loading}
-        error={profile.error}
-        onRetry={profile.reload}
-      >
+      <AsyncContent loading={profile.loading && !profile.data} error={profile.error} onRetry={profile.reload}>
         {profile.data && (
-          <div>
+          <section aria-label="Informations personnelles">
             <ProfilePhoto
               photoUrl={profile.data.photoUrl}
               username={profile.data.username}
               onChanged={profile.reload}
             />
+            {profile.data.email && <p>E-mail : {profile.data.email}</p>}
+            {profile.data.bio && <p>{profile.data.bio}</p>}
+
+            {favoriteSports.length > 0 && (
+              <div>
+                <p>Sports préférés :</p>
+                {/* Texte défilant de gauche à droite (wireframe), sans CSS */}
+                <marquee direction="right">{favoriteSports.join("  •  ")}</marquee>
+              </div>
+            )}
+
             <ProfileStats
               created={profile.data.createdEventsCount}
               joined={profile.data.joinedEventsCount}
             />
-          </div>
+          </section>
         )}
       </AsyncContent>
 
-      {selectedEvent && (
-        <EventDetails
-          event={selectedEvent}
-          onClose={() => setSelectedEvent(null)}
-        />
-      )}
-
       <MyParticipations
         events={participations.data}
-        loading={participations.loading}
+        loading={participations.loading && !participations.data}
         error={participations.error}
         onRetry={participations.reload}
-        onSelect={setSelectedEvent}
+        onSelect={(e) => props.onNavigate("event-details", { eventId: e.id })}
       />
 
-      <DiscoverEvents
-        events={discover.data}
-        loading={discover.loading}
-        error={discover.error}
-        onRetry={discover.reload}
-        onSelect={setSelectedEvent}
-        onJoined={handleJoined}
-      />
+      <button type="button" className="btn btn--primary" onClick={() => props.onNavigate("history")}>
+        HISTORIQUE
+      </button>
+
+      <AsyncContent loading={favorites.loading && !favorites.data} error={favorites.error} onRetry={favorites.reload}>
+        {favorites.data && (
+          <FavoriteSports key={favoriteSports.join("|")} initial={favoriteSports} onSaved={favorites.reload} />
+        )}
+      </AsyncContent>
+
+      <PasswordForm />
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import styles from "./Signup.module.css";
+import { register } from "../../api/authApi";
 
 function Signup(props) {
   const [username, setUsername] = useState("");
@@ -46,11 +46,7 @@ function Signup(props) {
 
     if (Object.keys(newErreur).length === 0) {
       try {
-        const reponse = await fetch("http://localhost:8080/api/auth/register", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ username, email, password }),
-        });
+        const reponse = await register(username, email, password);
 
         if (reponse.ok) {
           alert("Compte créé avec succès !");
@@ -58,20 +54,20 @@ function Signup(props) {
         } else {
           setError({ serveur: "Inscription impossible (identifiant ou email déjà utilisé ?)" });
         }
-      } catch (err) {
+      } catch {
         setError({ serveur: "Le serveur ne répond pas" });
       }
     }
   }
 
   return (
-    <div className={styles.signupCard}>
-      <h2 className={styles.title}>Créer un compte</h2>
-      <p className={styles.subtitle}>Inscrivez-vous pour accéder aux événements</p>
+    <div>
+      <h2>Créer un compte</h2>
+      <p>Inscrivez-vous pour accéder aux événements</p>
 
-      <form className={styles.form} onSubmit={handleSubmit} noValidate>
+      <form onSubmit={handleSubmit} noValidate>
 
-        <div className={styles.formGroup}>
+        <div>
           <label htmlFor="username">Identifiant</label>
           <input
             type="text"
@@ -80,10 +76,10 @@ function Signup(props) {
             value={username}
             onChange={(e) => setUsername(e.target.value)}
           />
-          {error.username && <p className={styles.error}>{error.username}</p>}
+          {error.username && <p>{error.username}</p>}
         </div>
 
-        <div className={styles.formGroup}>
+        <div>
           <label htmlFor="email">Email</label>
           <input
             type="email"
@@ -92,10 +88,10 @@ function Signup(props) {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
-          {error.email && <p className={styles.error}>{error.email}</p>}
+          {error.email && <p>{error.email}</p>}
         </div>
 
-        <div className={styles.formGroup}>
+        <div>
           <label htmlFor="password">Mot de passe</label>
           <input
             type={showPassword ? "text" : "password"}
@@ -104,10 +100,10 @@ function Signup(props) {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
-          {error.password && <p className={styles.error}>{error.password}</p>}
+          {error.password && <p>{error.password}</p>}
         </div>
 
-        <div className={styles.formGroup}>
+        <div>
           <label htmlFor="confirmation">Confirmation du mot de passe</label>
           <input
             type={showPassword ? "text" : "password"}
@@ -116,20 +112,20 @@ function Signup(props) {
             value={confirmation}
             onChange={(e) => setConfirmation(e.target.value)}
           />
-          {error.confirmation && <p className={styles.error}>{error.confirmation}</p>}
+          {error.confirmation && <p>{error.confirmation}</p>}
         </div>
 
         <button
           type="button"
-          className={styles.togglePassword}
+         
           onClick={() => setShowPassword(!showPassword)}
         >
           {showPassword ? "Masquer le mot de passe" : "Afficher le mot de passe"}
         </button>
 
-        {error.serveur && <p className={styles.error}>{error.serveur}</p>}
+        {error.serveur && <p>{error.serveur}</p>}
 
-        <button type="submit" className={styles.signupButton}>
+        <button type="submit">
           S'inscrire
         </button>
 
