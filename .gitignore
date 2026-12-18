@@ -9,3 +9,5 @@ frontend/dist/
 .vscode/
 .DS_Store
 backend/uploads/
+
+backend/src/main/resources/application-local.yml
