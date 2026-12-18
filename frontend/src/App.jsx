@@ -32,7 +32,7 @@ const NAV_ACTIVE = {
 };
 
 function App() {
-  const [route, setRoute] = useState({ view: "home", params: {} });
+  const [route, setRoute] = useState({ view: "organiser", params: {} });
   const { view, params } = route;
 
   // Lu à chaque rendu : reste juste si l'accueil retire un token refusé par le serveur
