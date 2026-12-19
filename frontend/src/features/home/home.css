@@ -285,3 +285,11 @@ body:has(.home-page) { background: #C7D1DD; }
 .home-page > main > section[aria-label="Bienvenue"] h1 { color: var(--volt); }
 .home-page > main > section[aria-label="Bienvenue"] .image-slot { display: none; }
 @media (max-width: 760px) { .home-page > main:not(.content-band) { grid-template-columns: 1fr; align-content: start; } }
+
+/* Header : image panoramique */
+.home-page .site-header { height: clamp(110px, 10vw, 170px); }
+.home-page .site-header__bg { opacity: 1; mix-blend-mode: normal; object-position: center 40%; }
+.home-page .site-header__actions { top: 22px; }
+.home-page .site-header__actions .btn--ghost { background: var(--blue); border-color: var(--blue); color: #E9EDF2; }
+.home-page .site-header__actions .btn--secondary { border-color: var(--ink); }
+.home-page .site-header__actions .btn:hover { background: var(--ink); border-color: var(--ink); color: var(--volt); }

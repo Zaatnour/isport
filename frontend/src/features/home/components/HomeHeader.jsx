@@ -1,5 +1,5 @@
 import ImagePlaceholder from "./ImagePlaceholder";
-import bannerImage from "../assets/header-banner.svg";
+import bannerImage from "../assets/header-banner.png";
 
 // Bandeau du haut : image de fond (placeholder) + boutons d'authentification, visiteurs uniquement.
 function HomeHeader(props) {
