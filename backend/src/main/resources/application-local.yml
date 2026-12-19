@@ -1,6 +1,0 @@
-spring:
-  datasource:
-    password: dodo30
-app:
-  jwt:
-    secret: isport1.0isgbizertegestiondeprojetmdmwafa

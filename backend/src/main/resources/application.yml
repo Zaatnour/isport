@@ -7,7 +7,8 @@ spring:
     password: change_me
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: validate
+      open-in-view: false
 app:
   jwt:
     secret: change_me_with_a_long_random_string
