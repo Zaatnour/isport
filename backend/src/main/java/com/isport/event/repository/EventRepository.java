@@ -27,4 +27,10 @@ public interface EventRepository extends JpaRepository<Event, Long> {
     List<Event> findRecent(@Param("status") EventStatus status,
                            @Param("today") LocalDate today,
                            Pageable pageable);
+
+    /** Tous les événements créés par un utilisateur (historique du profil). */
+    @Query("select e from Event e join fetch e.sport join fetch e.organizer where e.organizer.id = :userId")
+    List<Event> findByOrganizerWithDetails(@Param("userId") Long userId);
+
+    long countByOrganizerId(Long organizerId);
 }

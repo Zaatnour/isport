@@ -1,6 +1,8 @@
 package com.isport.event.service;
 
 import com.isport.auth.entity.User;
+import com.isport.common.exception.ApiException;
+import com.isport.communication.service.NotificationService;
 import com.isport.event.dto.CreateEventRequest;
 import com.isport.event.dto.EventResponse;
 import com.isport.event.dto.RecentEventResponse;
@@ -9,7 +11,6 @@ import com.isport.event.entity.EventStatus;
 import com.isport.event.entity.Sport;
 import com.isport.event.repository.EventRepository;
 import com.isport.event.repository.SportRepository;
-import com.isport.common.exception.ApiException;
 import com.isport.participation.dto.ParticipantInfo;
 import com.isport.participation.entity.ActivityAction;
 import com.isport.participation.service.ActivityLogService;
@@ -36,6 +37,7 @@ public class EventService {
     private final EntityManager entityManager;
     private final ParticipationQueryService participationQueryService;
     private final ActivityLogService activityLogService;
+    private final NotificationService notificationService;
 
     /** US-08 : événements à venir et non annulés. */
     @Transactional(readOnly = true)
@@ -86,7 +88,7 @@ public class EventService {
         return detailResponse(saved, organizerId);
     }
 
-    /** US-07 : annulation, réservée à l'organisateur. */
+    /** US-07 / US-18 : annulation réservée à l'organisateur ; les participants sont notifiés. */
     @Transactional
     public EventResponse cancel(Long eventId, Long currentUserId) {
         Event event = findOrThrow(eventId);
@@ -103,9 +105,11 @@ public class EventService {
 
         event.setStatus(EventStatus.CANCELLED);
         event.setCancelledAt(LocalDateTime.now());
-        // TODO (module communication) : notifier les participants (EVENT_CANCELLED)
 
-        return detailResponse(event, currentUserId);
+        List<ParticipantInfo> participants = participationQueryService.participantsOf(event.getId());
+        notificationService.notifyEventCancelled(event, participants.stream().map(ParticipantInfo::id).toList());
+
+        return toResponse(event, currentUserId, participants.size(), false, participants);
     }
 
     /** Page d'accueil : les derniers événements créés (limite bornée entre 1 et 20). */
@@ -115,6 +119,17 @@ public class EventService {
         return eventRepository.findRecent(EventStatus.ACTIVE, LocalDate.now(), PageRequest.of(0, size)).stream()
                 .map(e -> new RecentEventResponse(e.getId(), e.getTitle()))
                 .toList();
+    }
+
+    /** Pour le profil : événements créés par l'utilisateur (sport et organisateur déjà chargés). */
+    @Transactional(readOnly = true)
+    public List<Event> findCreatedBy(Long userId) {
+        return eventRepository.findByOrganizerWithDetails(userId);
+    }
+
+    @Transactional(readOnly = true)
+    public long countCreatedBy(Long userId) {
+        return eventRepository.countByOrganizerId(userId);
     }
 
     // ------------------------------------------------------------------ helpers

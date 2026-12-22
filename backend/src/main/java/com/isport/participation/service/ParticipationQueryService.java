@@ -1,6 +1,7 @@
 package com.isport.participation.service;
 
 import com.isport.participation.dto.ParticipantInfo;
+import com.isport.participation.entity.Participation;
 import com.isport.participation.entity.ParticipationStatus;
 import com.isport.participation.repository.ParticipationRepository;
 import lombok.RequiredArgsConstructor;
@@ -15,7 +16,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Lecture des participations, utilisée par les autres modules (ex. event).
+ * Lecture des participations, utilisée par les autres modules (event, communication, profile).
  * Les autres modules passent par ce service, jamais par le repository.
  */
 @Service
@@ -51,5 +52,17 @@ public class ParticipationQueryService {
         return participationRepository.findUsersByEvent(eventId, ParticipationStatus.JOINED).stream()
                 .map(user -> new ParticipantInfo(user.getId(), user.getUsername()))
                 .toList();
+    }
+
+    /** Statistiques du profil : nombre d'événements auxquels l'utilisateur participe. */
+    @Transactional(readOnly = true)
+    public long countJoinedBy(Long userId) {
+        return participationRepository.countByUserIdAndStatus(userId, ParticipationStatus.JOINED);
+    }
+
+    /** Historique du profil : toutes les participations (JOINED et LEFT), événement déjà chargé. */
+    @Transactional(readOnly = true)
+    public List<Participation> participationsOf(Long userId) {
+        return participationRepository.findAllWithEventByUserId(userId);
     }
 }

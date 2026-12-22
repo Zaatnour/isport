@@ -1,15 +1,19 @@
 server:
   port: 8080
 spring:
+  profiles:
+    active: local
   datasource:
     url: jdbc:postgresql://localhost:5432/isport
     username: postgres
-    password: change_me
   jpa:
     hibernate:
       ddl-auto: validate
-      open-in-view: false
+    open-in-view: false
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
 app:
   jwt:
-    secret: change_me_with_a_long_random_string
     expiration-ms: 86400000
