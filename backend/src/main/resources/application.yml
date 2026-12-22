@@ -1,10 +1,11 @@
 server:
   port: 8080
 spring:
+  profiles:
+    active: local
   datasource:
     url: jdbc:postgresql://localhost:5432/isport
     username: postgres
-    password: 18072001
   jpa:
     hibernate:
       ddl-auto: validate
@@ -15,5 +16,4 @@ spring:
       max-request-size: 5MB
 app:
   jwt:
-    secret: isport3.001isgbizertegestiondeprojetmdmwafa
     expiration-ms: 86400000
