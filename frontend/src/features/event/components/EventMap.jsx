@@ -1,9 +1,9 @@
-import { APIProvider, Map, Marker } from "@vis.gl/react-google-maps";
+import { MapContainer, TileLayer, Marker } from "react-leaflet";
+import { markerIcon, TILE_URL, ATTRIBUTION } from "./leafletSetup";
 
 // Carte en lecture seule : marqueur à l'emplacement de l'événement.
-// Sans coordonnées valides (ou sans clé Google Maps), un message est affiché à la place ; l'adresse reste visible ailleurs.
+// Sans coordonnées valides un message est affiché à la place ; l'adresse reste visible ailleurs.
 function EventMap({ latitude, longitude }) {
-  const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
   const lat = Number(latitude);
   const lng = Number(longitude);
   const valid = latitude !== null && longitude !== null && Number.isFinite(lat) && Number.isFinite(lng);
@@ -11,19 +11,14 @@ function EventMap({ latitude, longitude }) {
   if (!valid) {
     return <p>Position sur la carte indisponible pour cet événement.</p>;
   }
-  if (!apiKey) {
-    return <p>Carte indisponible : clé Google Maps manquante (VITE_GOOGLE_MAPS_API_KEY).</p>;
-  }
-
   const position = { lat, lng };
 
   return (
-    <div style={{ height: "300px", width: "100%" }}>
-      <APIProvider apiKey={apiKey}>
-        <Map defaultCenter={position} defaultZoom={14}>
-          <Marker position={position} />
-        </Map>
-      </APIProvider>
+    <div style={{ height: "300px", width: "100%", isolation: "isolate" }}>
+      <MapContainer key={`${lat},${lng}`} center={position} zoom={14} style={{ height: "100%", width: "100%" }}>
+        <TileLayer url={TILE_URL} attribution={ATTRIBUTION} />
+        <Marker position={position} icon={markerIcon} />
+      </MapContainer>
     </div>
   );
 }
