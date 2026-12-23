@@ -1,1 +1,1 @@
-INSERT INTO sports (name) VALUES ('Football'),('Basketball'),('Tennis'),('Volleyball'),('Handball'),('Running'),('Padel');
+INSERT INTO sports (name) VALUES ('Football'),('Basketball'),('Tennis'),('Volleyball'),('Handball'),('Running'),('Padel'),('Cyclisme') ON CONFLICT (name) DO NOTHING;

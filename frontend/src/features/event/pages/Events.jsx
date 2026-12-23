@@ -67,13 +67,14 @@ function Events(props) {
   }
 
   return (
-    <section>
+    <section className={filterOpen ? "events-page is-open" : "events-page"}>
       <h1>Événements</h1>
 
       <button
         type="button"
         className="btn btn--secondary btn--small"
         aria-expanded={filterOpen}
+        aria-controls="events-filters"
         onClick={() => setFilterOpen(!filterOpen)}
       >
         FILTRE
@@ -92,26 +93,30 @@ function Events(props) {
         </button>
       )}
 
-      {filterOpen && <EventsFilterPanel filters={filters} onChange={handleFiltersChange} onReset={handleReset} />}
+      <div className="events-layout">
+        <EventsFilterPanel onApply={handleFiltersChange} onReset={handleReset} />
 
-      <AsyncContent loading={events.loading && !events.data} error={events.error} onRetry={events.reload}>
-        {visible.length === 0 ? (
-          <p>Aucun événement à venir ne correspond à votre recherche.</p>
-        ) : (
-          <div>
-            {pageItems.map((event) => (
-              <EventListCard
-                key={event.id}
-                event={event}
-                join={joinById[event.id]}
-                onJoin={handleJoin}
-                onDetails={(e) => props.onNavigate("event-details", { eventId: e.id })}
-              />
-            ))}
-          </div>
-        )}
-        <Pagination page={currentPage} pageCount={pageCount} onChange={setPage} />
-      </AsyncContent>
+        <div>
+          <AsyncContent loading={events.loading && !events.data} error={events.error} onRetry={events.reload}>
+            {visible.length === 0 ? (
+              <p>Aucun événement à venir ne correspond à votre recherche.</p>
+            ) : (
+              <div>
+                {pageItems.map((event) => (
+                  <EventListCard
+                    key={event.id}
+                    event={event}
+                    join={joinById[event.id]}
+                    onJoin={handleJoin}
+                    onDetails={(e) => props.onNavigate("event-details", { eventId: e.id })}
+                  />
+                ))}
+              </div>
+            )}
+            <Pagination page={currentPage} pageCount={pageCount} onChange={setPage} />
+          </AsyncContent>
+        </div>
+      </div>
     </section>
   );
 }
