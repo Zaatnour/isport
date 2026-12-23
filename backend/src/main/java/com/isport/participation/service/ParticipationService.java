@@ -50,7 +50,7 @@ public class ParticipationService {
         }
 
         long taken = participationRepository.countByEventIdAndStatus(eventId, ParticipationStatus.JOINED);
-        if (taken >= event.getMaxParticipants()) {
+        if (taken + 1 >= event.getMaxParticipants()) { // +1 : organisateur
             throw new ApiException(HttpStatus.CONFLICT, "EVENT_FULL");
         }
 
@@ -107,7 +107,7 @@ public class ParticipationService {
         Map<Long, Long> counts = participationQueryService.countByEvent(ids);
 
         return events.stream()
-                .filter(e -> counts.getOrDefault(e.getId(), 0L) < e.getMaxParticipants())
+                .filter(e -> counts.getOrDefault(e.getId(), 0L) + 1 < e.getMaxParticipants())
                 .map(EventSummary::from)
                 .toList();
     }

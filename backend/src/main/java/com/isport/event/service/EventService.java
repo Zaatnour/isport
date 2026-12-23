@@ -148,16 +148,21 @@ public class EventService {
     private EventResponse toResponse(Event e, Long currentUserId, long participantsCount,
                                      boolean participating, List<ParticipantInfo> participants) {
         int max = e.getMaxParticipants();
-        int remaining = (int) Math.max(0, max - participantsCount);
         User organizer = e.getOrganizer();
+        // L'organisateur compte comme participant (il n'a pas de ligne dans participations)
+        long total = participantsCount + 1;
+        int remaining = (int) Math.max(0, max - total);
+        List<ParticipantInfo> everyone = new java.util.ArrayList<>();
+        everyone.add(new ParticipantInfo(organizer.getId(), organizer.getUsername()));
+        participants.stream().filter(p -> !p.id().equals(organizer.getId())).forEach(everyone::add);
 
         return new EventResponse(
                 e.getId(), e.getTitle(), e.getSport().getName(), e.getDescription(),
                 e.getEventDate(), e.getEventTime(), e.getLocation(),
                 e.getLatitude(), e.getLongitude(),
-                max, participantsCount, remaining, e.getStatus(),
+                max, total, remaining, e.getStatus(),
                 new EventResponse.OrganizerInfo(organizer.getId(), organizer.getUsername()),
-                organizer.getId().equals(currentUserId), participating, participants);
+                organizer.getId().equals(currentUserId), participating, everyone);
     }
 
     private String blankToNull(String value) {
