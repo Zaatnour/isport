@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useApi } from "../../../shared/hooks/useApi";
 import { HOME_ROUTES } from "../homeRoutes";
-import { getRecentEvents, getEventDetails, joinEvent } from "../api/homeApi";
+import { getEventDetails, joinEvent } from "../api/homeApi";
+import { getHomeEvents } from "../api/recommendations";
 import { useHomeAuth } from "../hooks/useHomeAuth";
 import { describeJoinError } from "../utils/joinErrors";
 import HomeHeader from "../components/HomeHeader";
@@ -30,7 +31,7 @@ function Home(props) {
     navigate(isAuthenticated ? HOME_ROUTES[key] : HOME_ROUTES.register);
   }
 
-  const recent = useApi(getRecentEvents);
+  const recent = useApi(getHomeEvents);
   const [openId, setOpenId] = useState(null); // une seule carte ouverte à la fois
   const [detailsById, setDetailsById] = useState({}); // { [id]: { loading, error, data } }
   const [joinById, setJoinById] = useState({}); // { [id]: { pending, kind, message } }
@@ -113,7 +114,8 @@ function Home(props) {
     });
   }
 
-  const events = recent.data || [];
+  const events = recent.data?.events || [];
+  const mode = recent.data?.mode;
 
   // Reflet lumineux qui suit la souris sur l'image (aucun re-rendu React : variables CSS)
   function handleHeroMove(e) {
@@ -140,8 +142,16 @@ function Home(props) {
 
           <section className="home__events" aria-labelledby="recent-events-title">
             <h2 id="recent-events-title" className="section-title">
-              RECENT EVENTS
+              {mode === "visitor" ? "RECENT EVENTS" : "RECOMMENDED FOR YOU"}
             </h2>
+            {mode === "noPreferences" && (
+              <p className="state-box">
+                Choisissez vos sports préférés pour des recommandations personnalisées.{" "}
+                <button type="button" className="btn btn--primary" onClick={() => navigate("profile")}>
+                  Choisir mes sports
+                </button>
+              </p>
+            )}
 
             {recent.loading ? (
               <div className="event-list" aria-busy="true">
@@ -162,7 +172,11 @@ function Home(props) {
                 </button>
               </div>
             ) : events.length === 0 ? (
-              <p className="state-box">Aucun événement récent pour le moment.</p>
+              <p className="state-box">
+                {mode === "personalized"
+                  ? "Aucun événement à venir pour vos sports préférés."
+                  : "Aucun événement à venir pour le moment."}
+              </p>
             ) : (
               <div className="event-list">
                 {events.map((e, index) => (

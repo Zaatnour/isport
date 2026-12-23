@@ -26,6 +26,7 @@ function EventForm(props) {
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
   const [position, setPosition] = useState(null);
+  const [location, setLocation] = useState("");
   const [coordsText, setCoordsText] = useState("");
   const [maxParticipants, setMaxParticipants] = useState("");
   const [description, setDescription] = useState("");
@@ -51,6 +52,7 @@ function EventForm(props) {
     if (!date) err.date = "Choisissez une date";
     else if (date < aujourdhui()) err.date = "La date ne peut pas être dans le passé";
     if (!time) err.time = "Choisissez une heure";
+    if (!location.trim()) err.place = "Indiquez le nom du lieu";
     if (!position) err.location = "Choisissez un lieu sur la carte ou collez des coordonnées valides";
 
     const max = Number(maxParticipants);
@@ -71,6 +73,7 @@ function EventForm(props) {
       sport,
       date,
       time,
+      location: location.trim(),
       latitude: position.lat,
       longitude: position.lng,
       maxParticipants: Number(maxParticipants),
@@ -127,6 +130,13 @@ function EventForm(props) {
 
       <h2>Localisation</h2>
       <p>Cliquez sur la carte pour placer le marqueur, ou collez les coordonnées copiées depuis Google Maps.</p>
+
+      <div>
+        <label htmlFor="place">Nom du lieu</label>
+        <input id="place" type="text" maxLength={255} placeholder="Stade municipal de Bizerte"
+          value={location} onChange={(e) => setLocation(e.target.value)} />
+        {errors.place && <p>{errors.place}</p>}
+      </div>
 
       <LocationPicker position={position} onChange={handleMapChange} />
 
