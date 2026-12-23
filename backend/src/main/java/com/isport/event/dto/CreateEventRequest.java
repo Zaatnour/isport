@@ -27,6 +27,7 @@ public record CreateEventRequest(
         @NotNull(message = "Choisissez une heure")
         LocalTime time,
 
+        @NotBlank(message = "Indiquez le nom du lieu")
         @Size(max = 255, message = "Le lieu est trop long")
         String location,
 
