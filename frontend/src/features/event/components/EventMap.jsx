@@ -14,8 +14,8 @@ function EventMap({ latitude, longitude }) {
   const position = { lat, lng };
 
   return (
-    <div style={{ height: "300px", width: "100%", isolation: "isolate" }}>
-      <MapContainer key={`${lat},${lng}`} center={position} zoom={14} style={{ height: "100%", width: "100%" }}>
+    <div style={{ flex: 1, minHeight: "320px", position: "relative", isolation: "isolate" }}>
+      <MapContainer key={`${lat},${lng}`} center={position} zoom={14} style={{ position: "absolute", inset: 0 }}>
         <TileLayer url={TILE_URL} attribution={ATTRIBUTION} />
         <Marker position={position} icon={markerIcon} />
       </MapContainer>

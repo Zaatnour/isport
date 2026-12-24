@@ -309,3 +309,28 @@ body:has(.home-page) { background: #C7D1DD; }
   .home-page .events-layout, .home-page .events-page.is-open .events-layout { grid-template-columns: minmax(0, 1fr); column-gap: 0; }
   .home-page .events-layout__sidebar form[aria-label] { width: 100%; }
 }
+
+/* ===== Page détail d'un événement ===== */
+.home-page .event-detail__header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 12px 0 16px; }
+.home-page .event-detail__header h1 { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.home-page .event-detail__status { padding: 4px 12px; border-radius: 4px; background: var(--ink); color: #E9EDF2; font-weight: 800; }
+.home-page .event-detail__status.is-open { background: var(--volt); color: var(--ink); }
+.home-page .event-detail__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+.home-page .event-detail__card { min-width: 0; padding: 20px; background: var(--paper); border-top: 6px solid var(--blue); border-radius: 4px; }
+.home-page .event-detail__grid + .event-detail__card { margin-top: 20px; }
+.home-page .event-detail__card h2 { margin: 18px 0 8px; }
+.home-page .event-detail__card h2:first-child, .home-page .event-detail__card section > h2 { margin-top: 0; }
+.home-page .event-detail dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin: 0; }
+.home-page .event-detail dt { color: var(--muted); font-size: 14px; }
+.home-page .event-detail dd { margin: 0; font-weight: 800; overflow-wrap: anywhere; }
+.home-page .event-detail__text { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+.home-page .event-detail__people { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.home-page .event-detail__people li { padding: 4px 10px; border: 1px solid var(--rule); border-radius: 4px; }
+.home-page .event-detail__map { display: flex; flex-direction: column; }
+.home-page .event-detail__map p { margin: 0 0 12px; overflow-wrap: anywhere; }
+.home-page .event-chat__list { max-height: 360px; overflow-y: auto; margin: 0; overflow-wrap: anywhere; }
+.home-page .event-chat__list p { margin: 4px 0 0; white-space: pre-line; }
+.home-page .event-chat__form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; max-width: none; }
+.home-page .event-chat__form input { flex: 1 1 220px; width: auto; min-width: 0; }
+.home-page .event-detail__manage { margin-top: 20px; text-align: right; }
+@media (max-width: 900px) { .home-page .event-detail__grid { grid-template-columns: minmax(0, 1fr); } }
