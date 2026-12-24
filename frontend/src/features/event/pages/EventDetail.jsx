@@ -15,6 +15,12 @@ function statusText(event) {
   return "Ouvert";
 }
 
+// "2027-01-15" -> "15/01/2027"
+function formatDay(value) {
+  const iso = String(value || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return iso ? `${iso[3]}/${iso[2]}/${iso[1]}` : value;
+}
+
 // Fiche détaillée d'un événement : informations, organisateur, participants, places restantes,
 // carte, actions (rejoindre / quitter / annuler) et chat.
 function EventDetail(props) {
@@ -47,9 +53,11 @@ function EventDetail(props) {
       setAction({ pending: false, kind: "success", message: "Vous avez quitté l'événement." });
     } catch (err) {
       const message =
-        err && (err.status === 404 || err.status === 409)
+        err && err.status === 404
           ? "Vous ne participez pas (ou plus) à cet événement."
-          : getErrorMessage(err);
+          : err && err.status === 409
+            ? "Impossible de quitter un événement annulé ou passé."
+            : getErrorMessage(err);
       setAction({ pending: false, kind: "error", message });
     }
     eventQuery.reload();
@@ -73,9 +81,12 @@ function EventDetail(props) {
   }
 
   const notFound = eventQuery.error && eventQuery.error.status === 404;
+  const open = event && !event.cancelled && !event.past;
+  const member = event && (event.isOrganizer || event.participating);
+  const message = action.message && <p role="status">{action.message}</p>;
 
   return (
-    <section>
+    <section className="event-detail">
       <button type="button" onClick={() => props.onNavigate("events")}>← Retour aux événements</button>
 
       {notFound ? (
@@ -83,74 +94,85 @@ function EventDetail(props) {
       ) : (
         <AsyncContent loading={eventQuery.loading && !event} error={eventQuery.error} onRetry={eventQuery.reload}>
           {event && (
-            <article>
-              <h1>{event.title}</h1>
-              <p><strong>Statut :</strong> {statusText(event)}</p>
-              <p><strong>Sport :</strong> {event.sport}</p>
-              <p><strong>Date :</strong> {event.date}{event.time && ` à ${event.time}`}</p>
-              {event.location && <p><strong>Lieu :</strong> {event.location}</p>}
-              <p><strong>Organisateur :</strong> {event.organizerName || "—"}</p>
-              {event.max !== null && <p><strong>Capacité maximale :</strong> {event.max}</p>}
-              {event.remaining !== null && (
-                <p>
-                  <strong>Places restantes :</strong> {event.remaining}
-                  {event.remaining === 0 && " (complet)"}
-                </p>
-              )}
-              {event.description && <p>{event.description}</p>}
+            <>
+              <header className="event-detail__header">
+                <h1>{event.title}</h1>
+                <span className={`event-detail__status${open ? " is-open" : ""}`}>{statusText(event)}</span>
+              </header>
 
-              <h2>Participants</h2>
-              {event.participants.length === 0 ? (
-                <p>Aucun participant pour le moment.</p>
-              ) : (
-                <ul>
-                  {event.participants.map((p) => (
-                    <li key={p.id ?? p.username}>{p.username}</li>
-                  ))}
-                </ul>
-              )}
+              <div className="event-detail__grid">
+                <div className="event-detail__card">
+                  <dl>
+                    <div><dt>Sport</dt><dd>{event.sport}</dd></div>
+                    <div><dt>Date et heure</dt><dd>{formatDay(event.date)}{event.time && ` à ${event.time}`}</dd></div>
+                    <div><dt>Organisateur</dt><dd>{event.organizerName || "—"}</dd></div>
+                    <div><dt>Capacité maximale</dt><dd>{event.max ?? "—"}</dd></div>
+                    <div><dt>Total des participants</dt><dd>{event.total ?? "—"}</dd></div>
+                    <div><dt>Places restantes</dt><dd>{event.remaining ?? "—"}</dd></div>
+                  </dl>
 
-              <h2>Emplacement</h2>
-              <EventMap latitude={event.latitude} longitude={event.longitude} />
+                  <h2>Description</h2>
+                  <p className="event-detail__text">{event.description || "Aucune description."}</p>
 
-              <div>
-                {event.isOrganizer ? (
-                  <>
-                    <p>Vous êtes l'organisateur de cet événement.</p>
-                    {!event.cancelled && !event.past && (
-                      <button type="button" className="btn btn--secondary" disabled={action.pending} onClick={handleCancel}>
-                        Annuler l'événement
-                      </button>
-                    )}
-                  </>
-                ) : event.participating ? (
-                  <button
-                    type="button"
-                    className="btn btn--secondary"
-                    disabled={action.pending || event.cancelled || event.past}
-                    onClick={handleLeave}
-                  >
-                    Quitter
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    className="btn btn--primary"
-                    disabled={action.pending || event.cancelled || event.past || event.remaining === 0}
-                    onClick={handleJoin}
-                  >
-                    {event.remaining === 0 ? "Complet" : "Rejoindre"}
-                  </button>
-                )}
-                {action.message && <p role="status">{action.message}</p>}
+                  <h2>Participants</h2>
+                  {event.participants.length === 0 ? (
+                    <p>Aucun participant pour le moment.</p>
+                  ) : (
+                    <ul className="event-detail__people">
+                      {event.participants.map((p) => (
+                        <li key={p.id ?? p.username}>{p.username}</li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {event.isOrganizer ? (
+                    <p><strong>Vous organisez cet événement.</strong></p>
+                  ) : (
+                    <div>
+                      {open && event.participating && (
+                        <button type="button" className="btn btn--secondary" disabled={action.pending} onClick={handleLeave}>
+                          Quitter l'événement
+                        </button>
+                      )}
+                      {open && !event.participating && event.remaining !== 0 && (
+                        <button type="button" className="btn btn--primary" disabled={action.pending} onClick={handleJoin}>
+                          Participer
+                        </button>
+                      )}
+                      {!event.participating && (!open || event.remaining === 0) && (
+                        <p><strong>Les inscriptions sont fermées.</strong></p>
+                      )}
+                      {message}
+                    </div>
+                  )}
+                </div>
+
+                <div className="event-detail__card event-detail__map">
+                  <h2>Emplacement</h2>
+                  <p><strong>{event.location || "Nom du lieu non renseigné"}</strong></p>
+                  <EventMap latitude={event.latitude} longitude={event.longitude} />
+                </div>
               </div>
 
-              {event.isOrganizer || event.participating ? (
-                <ChatPanel eventId={eventId} />
-              ) : (
-                <p>Rejoignez cet événement pour accéder au chat.</p>
+              <div className="event-detail__card">
+                {member ? (
+                  <ChatPanel key={eventId} eventId={eventId} readOnly={event.cancelled} />
+                ) : (
+                  <p>Rejoignez cet événement pour accéder au chat.</p>
+                )}
+              </div>
+
+              {event.isOrganizer && (
+                <div className="event-detail__manage">
+                  {open && (
+                    <button type="button" className="btn btn--secondary" disabled={action.pending} onClick={handleCancel}>
+                      Annuler l'événement
+                    </button>
+                  )}
+                  {message}
+                </div>
               )}
-            </article>
+            </>
           )}
         </AsyncContent>
       )}

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { getMessages, sendMessage } from "../api/communicationApi";
 import { getErrorMessage } from "../../../shared/api/apiClient";
 
@@ -17,6 +17,15 @@ function ChatPanel(props) {
   const [text, setText] = useState("");
   const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState("");
+
+  const listRef = useRef(null);
+  const lastId = messages?.at(-1)?.id;
+
+  // Affiche le dernier message à l'ouverture et à chaque nouveau message
+  useEffect(() => {
+    const list = listRef.current;
+    if (list) list.scrollTop = list.scrollHeight;
+  }, [lastId]);
 
   const load = useCallback(() => {
     return getMessages(eventId)
@@ -52,7 +61,7 @@ function ChatPanel(props) {
 
   return (
     <section aria-label="Chat de l'événement">
-      <h3>Chat</h3>
+      <h2>Chat de l'événement</h2>
 
       {loadError && !messages && (
         <div>
@@ -63,7 +72,7 @@ function ChatPanel(props) {
       {!messages && !loadError && <p>Chargement des messages...</p>}
       {messages && messages.length === 0 && <p>Aucun message pour le moment.</p>}
       {messages && messages.length > 0 && (
-        <ul aria-live="polite">
+        <ul ref={listRef} className="event-chat__list" aria-live="polite">
           {messages.map((m) => (
             <li key={m.id}>
               <strong>{m.author}</strong> <small>{formatDate(m.createdAt)}</small>
@@ -73,7 +82,10 @@ function ChatPanel(props) {
         </ul>
       )}
 
-      <form onSubmit={handleSubmit}>
+      {props.readOnly ? (
+        <p>L'événement est annulé : le chat est en lecture seule.</p>
+      ) : (
+      <form className="event-chat__form" onSubmit={handleSubmit}>
         <label htmlFor="chat-message" className="sr-only">Votre message</label>
         <input
           id="chat-message"
@@ -87,6 +99,7 @@ function ChatPanel(props) {
         </button>
         {sendError && <p role="alert">{sendError}</p>}
       </form>
+      )}
     </section>
   );
 }

@@ -47,6 +47,7 @@ export function normalizeEvent(raw) {
     latitude: e.latitude ?? null,
     longitude: e.longitude ?? null,
     max,
+    total: taken,
     remaining,
     cancelled: String(e.status ?? "").toUpperCase().startsWith("CANCEL"),
     organizerName: organizer ? organizer.username || organizer.name || "" : String(e.organizerName ?? e.organizer ?? ""),
