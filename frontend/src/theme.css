@@ -1,0 +1,81 @@
+/* Thème iSport : #C7D1DD 70 % · #0251B0 20 % · #D1FF42 10 %. Présentation uniquement. */
+.home-page {
+  --paper: #F4F7FB; --surface-2: #E3E9F2; --rule: #B3C0D4; --deep: #013A80;
+  --card-radius: 20px; --radius-image: 28px; --radius-small: 999px; --nav-h: 68px;
+  --shadow: 0 18px 40px -22px rgba(2, 60, 130, .45);
+  background: radial-gradient(900px 500px at 100% 0, #E3EAF3, transparent), var(--base);
+}
+.home-page h1, .home-page h2, .home-page .main-nav__logo { font-style: italic; font-stretch: 100%; letter-spacing: -.015em; }
+
+/* Navigation */
+.home-page .main-nav { align-items: center; padding: 0 max(12px, calc((100% - 1200px) / 2)); }
+.home-page .main-nav__lead { display: none; }
+.home-page .main-nav__logo { justify-self: start; justify-content: flex-start; font-size: 30px; color: #fff; }
+.home-page .main-nav__logo:hover { background: var(--blue); color: var(--volt); }
+.home-page .main-nav__item { height: 42px; padding: 0 20px; border-radius: 999px; letter-spacing: .02em; }
+.home-page .main-nav__item::after { display: none; }
+.home-page .main-nav__item.is-active { background: var(--volt); color: var(--ink); }
+@media (min-width: 901px) { .home-page .main-nav { grid-template-columns: 1fr repeat(4, auto); gap: 6px; } }
+
+/* Boutons et champs */
+.home-page .btn, .home-page button:not([class]) { border-radius: 999px; min-height: 46px; letter-spacing: .01em; transition: transform .15s, background-color .2s, color .2s; }
+.home-page .btn:hover, .home-page button:not([class]):hover { transform: translateY(-2px); box-shadow: none; }
+.home-page input:not([type="checkbox"], [type="radio"]), .home-page select, .home-page textarea { border-radius: 12px; border: 1.5px solid var(--rule); background: #fff; }
+.home-page textarea { border-radius: 16px; }
+
+/* Accueil : grand bandeau puis événements */
+.home-page .content-band { padding-top: 20px; }
+.home-page .home { grid-template-columns: minmax(0, 1fr); gap: 44px; width: min(1200px, 100% - 32px); margin: 0 auto; padding: 0 0 56px; }
+.home-page .home__hero { display: grid; grid-template-columns: 1.1fr .9fr; min-height: 500px; height: auto; border-radius: var(--radius-image); background: linear-gradient(120deg, var(--deep), var(--blue) 55%, #2F86DB); box-shadow: var(--shadow); }
+.home-page .home__hero::before { content: ""; position: absolute; top: -20%; bottom: -20%; right: 30%; width: 90px; transform: skewX(-24deg); background: rgba(255,255,255,.09); box-shadow: 130px 0 0 rgba(255,255,255,.07); }
+.home-page .hero__copy { position: relative; z-index: 1; align-self: center; padding: clamp(24px, 5vw, 64px); color: #fff; }
+.home-page .hero__copy h1 { margin: 0 0 18px; color: #fff; font-size: clamp(48px, 7.4vw, 96px); line-height: .92; }
+.home-page .hero__copy h1 em { color: var(--volt); }
+.home-page .hero__copy p { max-width: 34ch; margin: 0 0 24px; font-size: 18px; }
+.home-page .hero__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.home-page .hero__cta { background: var(--volt); border-color: var(--volt); color: var(--ink); }
+.home-page .hero__alt { background: transparent; color: #fff; border: 2px solid #fff; }
+.home-page .home__image { position: relative; min-height: 320px; border-radius: 0; mix-blend-mode: normal; }
+.home-page .home__hero .image-slot--placeholder { margin: 24px; width: auto; height: auto; border: 2px dashed rgba(255,255,255,.55); border-radius: 22px; background: rgba(255,255,255,.12); color: #fff; }
+.home-page .section-title { font-size: clamp(28px, 4vw, 40px); color: var(--ink); }
+.home-page .section-title::before { width: 34px; height: 8px; transform: skewX(-24deg); }
+.home-page .home__events .section-title { margin-left: 0; }
+.home-page .event-list { gap: 14px; }
+.home-page .event-card, .home-page .event-card.is-open { border: 0; border-radius: var(--card-radius); box-shadow: var(--shadow); }
+.home-page .event-card__head { padding: 8px 18px 8px 26px; min-height: 80px; }
+.home-page .btn-circle, .home-page .icon-btn { border-radius: 50%; }
+
+/* Cartes, profil, détail, filtres */
+.home-page div > article:not(.event-card) { border: 1px solid #fff; border-radius: 24px; padding: 0 20px 20px; box-shadow: var(--shadow); overflow: hidden; transition: transform .2s; }
+.home-page div > article:not(.event-card):hover { transform: translateY(-4px); }
+.home-page div > article:not(.event-card) .image-slot { height: 170px; margin: 0 -20px 16px; background: linear-gradient(135deg, var(--blue), #4A9BE8); }
+.home-page .content-band > section > article, .home-page .event-detail__card, .home-page .profile__card, .home-page form[aria-label], .home-page .modal { border: 1px solid #fff; border-radius: 24px; box-shadow: var(--shadow); }
+.home-page .tiles > article.tile { border: 0; border-radius: 20px; padding: 18px; box-shadow: var(--shadow); }
+.home-page .stat { border: 0; border-radius: 20px; }
+.home-page .stat:last-child { background: var(--volt); color: var(--ink); }
+.home-page .stat:last-child strong { color: var(--ink); }
+.home-page .badge, .home-page .event-detail__status, .home-page .event-detail__people li { border-radius: 999px; }
+.home-page .menu__list { border: 0; border-radius: 16px; box-shadow: var(--shadow); }
+.home-page .menu__item { border-radius: 10px; }
+.home-page fieldset { border-top: 1px solid var(--rule); }
+
+/* Connexion et inscription */
+.home-page > main > section[aria-label="Bienvenue"] { margin: 16px; border-radius: var(--radius-image); background: linear-gradient(150deg, var(--deep), var(--blue) 60%, #2F86DB); }
+.home-page > main > section[aria-label="Bienvenue"] h1 { font-size: clamp(48px, 7vw, 92px); color: var(--volt); }
+.home-page > main > section[aria-label="Bienvenue"] .image-slot { display: flex; aspect-ratio: 4 / 3; border: 2px dashed rgba(255,255,255,.55); border-radius: 22px; background: rgba(255,255,255,.12); color: #fff; }
+.home-page > main:not(.content-band) > section:not([aria-label="Bienvenue"]) { width: min(520px, 100% - 32px); margin: 24px auto; padding: clamp(20px, 3vw, 40px); background: var(--paper); border-radius: var(--radius-image); box-shadow: var(--shadow); }
+
+@media (max-width: 760px) {
+  .home-page .home__hero { grid-template-columns: 1fr; }
+  .home-page .home__image { min-height: 260px; }
+}
+
+/* Pleine largeur */
+.home-page main.content-band > section, .home-page main.content-band > div:not(.home), .home-page main.content-band > section.events-page.is-open, .home-page .home { width: calc(100% - clamp(24px, 4vw, 64px)); max-width: none; }
+.home-page > button { align-self: flex-end; margin: 10px clamp(12px, 2vw, 32px) 0 0; }
+.home-page form:has(#coords) { max-width: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+.home-page form:has(#coords) > * { grid-column: 1 / -1; }
+.home-page form:has(#coords) > div:has(> #title, > #sport, > #date, > #time) { grid-column: auto; }
+.home-page form:has(#coords) > button { justify-self: start; }
+@media (max-width: 700px) { .home-page form:has(#coords) > div { grid-column: 1 / -1 !important; } }
+.home-page main.content-band > section { padding: 0; }

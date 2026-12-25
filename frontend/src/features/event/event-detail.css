@@ -1,0 +1,20 @@
+/* Fiche événement : infos à gauche, carte à droite, chat en dessous. */
+.home-page section.event-detail .event-detail__grid { align-items: stretch; margin-top: 12px; }
+.home-page section.event-detail .event-detail__info { display: flex; flex-direction: column; }
+.home-page section.event-detail .event-detail__header { margin: 0 0 16px; justify-content: space-between; }
+.home-page section.event-detail h1 { font-size: clamp(28px, 3.4vw, 40px); }
+.home-page section.event-detail h2 { margin: 20px 0 8px; font-size: 18px; }
+.home-page section.event-detail dl { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+.home-page section.event-detail dl > div { padding: 10px 14px; border-radius: 14px; background: var(--surface-2, #e3e9f2); }
+.home-page section.event-detail dl > div:last-child { background: #D1FF42; }
+.home-page section.event-detail dl > div:last-child dt { color: #0A1F44; }
+.home-page section.event-detail .event-detail__actions { margin-top: auto; padding-top: 16px; }
+.home-page section.event-detail .event-detail__map h2 { margin-top: 0; }
+.home-page section.event-detail .event-detail__map > div { min-height: 380px !important; border-radius: 16px; overflow: hidden; }
+.home-page section.event-detail .event-chat__list { padding-right: 6px; }
+.home-page section.event-detail .event-chat__list li { width: fit-content; max-width: min(640px, 100%); margin-bottom: 8px; padding: 10px 16px; border: 0; border-radius: 4px 18px 18px 18px; background: var(--surface-2, #e3e9f2); }
+.home-page section.event-detail .event-chat__list small { margin-left: 8px; }
+@media (max-width: 560px) {
+  .home-page section.event-detail .event-detail__map > div { min-height: 280px !important; }
+  .home-page section.event-detail .event-chat__form button, .home-page section.event-detail .event-detail__actions button, .home-page section.event-detail .event-detail__manage button { width: 100%; }
+}

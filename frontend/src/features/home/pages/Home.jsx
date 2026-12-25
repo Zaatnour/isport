@@ -9,7 +9,6 @@ import HomeHeader from "../components/HomeHeader";
 import HomeNav from "../components/HomeNav";
 import ImagePlaceholder from "../components/ImagePlaceholder";
 import EventCard from "../components/EventCard";
-import heroImage from "../assets/hero-sports.svg";
 import "../home.css";
 
 const NO_JOIN = { pending: false, kind: "", message: "" };
@@ -136,7 +135,15 @@ function Home(props) {
       <main className="content-band">
         <div className="home">
           <div className="home__hero" onPointerMove={handleHeroMove}>
-            <ImagePlaceholder slot="main-image-1" src={heroImage} className="home__image" />
+            <div className="hero__copy">
+              <h1>Jouez.<br />Bougez.<br /><em>Ensemble.</em></h1>
+              <p>Trouvez un match près de chez vous, ou organisez le vôtre.</p>
+              <div className="hero__actions">
+                <button type="button" className="btn hero__cta" onClick={() => handleNavSelect("events")}>Voir les événements</button>
+                <button type="button" className="btn hero__alt" onClick={() => handleNavSelect("organiser")}>Organiser un match</button>
+              </div>
+            </div>
+            <ImagePlaceholder slot="main-image-1" className="home__image" />
             <span className="home__hero-glow" aria-hidden="true" />
           </div>
 
