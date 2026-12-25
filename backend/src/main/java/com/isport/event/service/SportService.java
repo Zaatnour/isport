@@ -4,6 +4,7 @@ import com.isport.common.exception.ApiException;
 import com.isport.event.entity.Sport;
 import com.isport.event.repository.SportRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -21,6 +22,11 @@ public class SportService {
     private final SportRepository sportRepository;
 
     /** Retrouve les sports par leur nom (sans doublons) ; 400 UNKNOWN_SPORT si l'un d'eux n'existe pas. */
+    @Transactional(readOnly = true)
+    public List<String> allNames() {
+        return sportRepository.findAll(Sort.by("name")).stream().map(Sport::getName).toList();
+    }
+
     @Transactional(readOnly = true)
     public List<Sport> findAllByNames(Collection<String> names) {
         List<Sport> sports = new ArrayList<>();

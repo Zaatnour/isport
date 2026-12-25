@@ -1,0 +1,43 @@
+.home-page .profile__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.home-page .profile__bar h1 { margin: 0; }
+.home-page .profile__card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 24px; align-items: center; margin-top: 16px; padding: 24px; background: var(--paper); border-top: 6px solid var(--blue); border-radius: 4px; }
+.home-page .profile__card p { margin: 4px 0; }
+.home-page .profile__name { font-size: 26px; font-weight: 900; overflow-wrap: anywhere; }
+.home-page .profile__bio { white-space: pre-line; overflow-wrap: anywhere; color: var(--muted); }
+.home-page .avatar { max-width: 220px; text-align: center; }
+.home-page .avatar__btn { width: 128px; height: 128px; padding: 0; border: 4px solid var(--volt); border-radius: 50%; overflow: hidden; background: var(--surface-2); cursor: pointer; }
+.home-page .avatar__btn img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.home-page .menu { position: relative; display: inline-block; }
+.home-page .menu__list { position: absolute; z-index: 30; top: calc(100% + 6px); right: 0; min-width: 240px; padding: 6px; background: var(--paper); border: 2px solid var(--blue); border-radius: 4px; text-align: left; }
+.home-page .avatar .menu__list { left: 0; right: auto; }
+.home-page .menu__item { display: block; width: 100%; min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--ink); font: 700 14px var(--font-body); text-align: left; cursor: pointer; }
+.home-page .menu__item:hover { background: var(--blue); color: var(--volt); }
+.home-page .icon-btn { width: 44px; height: 44px; border: 0; border-radius: 4px; background: var(--blue); color: var(--volt); font-size: 20px; cursor: pointer; }
+.home-page .icon-btn--gear { font-size: 26px; }
+.home-page .stats { display: flex; gap: 12px; }
+.home-page .stat { display: flex; flex-direction: column; justify-content: center; width: 150px; padding: 16px; background: var(--blue); color: #E9EDF2; border-bottom: 6px solid var(--volt); border-radius: 4px; }
+.home-page .stat strong { color: var(--volt); font-size: 40px; line-height: 1; }
+.home-page .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 12px; margin: 12px 0; }
+.home-page .tiles > article.tile { display: flex; flex-direction: column; align-items: flex-start; padding: 14px; background: var(--paper); border: 0; border-left: 6px solid var(--blue); border-radius: 4px; }
+.home-page .tile__top { display: flex; justify-content: space-between; gap: 8px; width: 100%; }
+.home-page .tile h3 { margin: 0 0 6px; min-width: 0; overflow-wrap: anywhere; }
+.home-page .tile p { margin: 0; }
+.home-page .tile .btn { margin: auto 0 0; }
+.home-page .tile p:last-of-type { margin-bottom: 10px; }
+.home-page .badge { align-self: flex-start; padding: 2px 8px; border-radius: 4px; font-size: 13px; font-weight: 800; white-space: nowrap; }
+.home-page .badge--live { background: var(--volt); color: var(--ink); }
+.home-page .badge--done { background: var(--ink); color: #E9EDF2; }
+.home-page .badge--off { border: 2px solid var(--ink); color: var(--ink); }
+.home-page .modal { width: min(520px, 100% - 24px); max-height: 90vh; overflow: auto; padding: 20px; border: 0; border-top: 8px solid var(--blue); border-radius: 4px; background: var(--paper); color: var(--ink); }
+.home-page .modal::backdrop { background: rgba(10, 31, 68, .7); }
+.home-page .modal__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.home-page .modal__head h2 { margin: 0; }
+.home-page .modal__photo { display: block; width: 100%; max-height: 65vh; object-fit: contain; }
+.home-page .sport-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+.home-page .sport-grid label { display: flex; align-items: center; gap: 8px; min-height: 36px; }
+
+@media (max-width: 800px) {
+  .home-page .profile__card { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .home-page .stats { width: 100%; }
+  .home-page .stat { flex: 1; width: auto; }
+}

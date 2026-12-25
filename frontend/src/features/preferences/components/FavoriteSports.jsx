@@ -1,19 +1,22 @@
 import { useState } from "react";
-import { saveFavoriteSports } from "../api/preferencesApi";
+import { saveFavoriteSports, getFavoriteSports } from "../api/preferencesApi";
+import { getSports } from "../../profile/api/profileApi";
 import { getErrorMessage } from "../../../shared/api/apiClient";
-import { SPORTS } from "../../../shared/constants/sports";
+import { useApi } from "../../../shared/hooks/useApi";
+import AsyncContent from "../../../shared/components/AsyncContent";
 
-// Choix (facultatif) d'un ou plusieurs sports préférés : zéro, un ou plusieurs.
-function FavoriteSports(props) {
-  const [selected, setSelected] = useState(props.initial);
+// Choix des sports préférés (enregistré dans user_favorite_sports).
+function FavoriteSports({ onSaved }) {
+  const sports = useApi(getSports);
+  const favorites = useApi(getFavoriteSports);
+  const [picked, setPicked] = useState(null);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
+  const selected = picked ?? favorites.data ?? [];
 
   function toggle(sport) {
     setMessage("");
-    setSelected((current) =>
-      current.includes(sport) ? current.filter((s) => s !== sport) : [...current, sport]
-    );
+    setPicked(selected.includes(sport) ? selected.filter((s) => s !== sport) : [...selected, sport]);
   }
 
   async function handleSave(e) {
@@ -23,7 +26,7 @@ function FavoriteSports(props) {
     try {
       await saveFavoriteSports(selected);
       setMessage("Sports préférés enregistrés.");
-      props.onSaved();
+      onSaved();
     } catch (err) {
       setMessage(getErrorMessage(err));
     }
@@ -31,25 +34,27 @@ function FavoriteSports(props) {
   }
 
   return (
-    <form onSubmit={handleSave}>
-      <fieldset>
-        <legend>Mes sports préférés (facultatif)</legend>
-        {SPORTS.map((sport) => (
-          <label key={sport}>
-            <input
-              type="checkbox"
-              checked={selected.includes(sport)}
-              onChange={() => toggle(sport)}
-            />
-            {sport}
-          </label>
-        ))}
-      </fieldset>
-      <button type="submit" className="btn btn--primary btn--small" disabled={saving}>
-        Enregistrer mes sports
-      </button>
-      {message && <p role="status">{message}</p>}
-    </form>
+    <AsyncContent
+      loading={(sports.loading && !sports.data) || (favorites.loading && !favorites.data)}
+      error={sports.error || favorites.error}
+      onRetry={() => { sports.reload(); favorites.reload(); }}
+    >
+      <form onSubmit={handleSave}>
+        <fieldset className="sport-grid">
+          <legend>Choisissez un ou plusieurs sports</legend>
+          {(sports.data || []).map((sport) => (
+            <label key={sport}>
+              <input type="checkbox" checked={selected.includes(sport)} onChange={() => toggle(sport)} />
+              {sport}
+            </label>
+          ))}
+        </fieldset>
+        <button type="submit" className="btn btn--primary" disabled={saving}>
+          {saving ? "Enregistrement..." : "Enregistrer"}
+        </button>
+        {message && <p role="status">{message}</p>}
+      </form>
+    </AsyncContent>
   );
 }
 

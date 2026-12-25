@@ -4,6 +4,7 @@ import com.isport.common.security.AuthenticatedUser;
 import com.isport.profile.dto.ChangePasswordRequest;
 import com.isport.profile.dto.HistoryItemResponse;
 import com.isport.profile.dto.PhotoResponse;
+import com.isport.profile.dto.UpdateProfileRequest;
 import com.isport.profile.dto.ProfileResponse;
 import com.isport.profile.service.ProfileService;
 import jakarta.validation.Valid;
@@ -33,6 +34,14 @@ public class ProfileController {
     @GetMapping
     public ProfileResponse me(@AuthenticationPrincipal AuthenticatedUser user) {
         return profileService.getProfile(user.id());
+    }
+
+    /** Modifie uniquement le compte du token : aucun identifiant n'est accepté du client. */
+    @PatchMapping
+    public ResponseEntity<Void> update(@Valid @RequestBody UpdateProfileRequest request,
+                                       @AuthenticationPrincipal AuthenticatedUser user) {
+        profileService.updateProfile(user.id(), request.username(), request.bio());
+        return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/history")

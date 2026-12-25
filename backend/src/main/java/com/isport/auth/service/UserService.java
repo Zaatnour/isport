@@ -30,6 +30,20 @@ public class UserService {
      * 422 si le nouveau mot de passe est trop faible ou identique à l'ancien.
      */
     @Transactional
+    public void updateProfile(Long userId, String username, String bio) {
+        User user = getById(userId);
+        String name = username.trim();
+        if (name.length() < 3) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "INVALID_USERNAME");
+        }
+        if (!name.equals(user.getUsername()) && userRepository.existsByUsername(name)) {
+            throw new ApiException(HttpStatus.CONFLICT, "USERNAME_TAKEN");
+        }
+        user.setUsername(name);
+        user.setBio(bio == null || bio.isBlank() ? null : bio.trim());
+    }
+
+    @Transactional
     public void changePassword(Long userId, String currentPassword, String newPassword) {
         User user = getById(userId);
 

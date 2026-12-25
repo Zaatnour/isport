@@ -334,3 +334,7 @@ body:has(.home-page) { background: #C7D1DD; }
 .home-page .event-chat__form input { flex: 1 1 220px; width: auto; min-width: 0; }
 .home-page .event-detail__manage { margin-top: 20px; text-align: right; }
 @media (max-width: 900px) { .home-page .event-detail__grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Menu principal sur mobile : logo sur sa ligne, quatre entrées en dessous */
+@media (max-width: 900px) { .home-page .main-nav__logo { grid-column: 1 / -1; } }
+@media (max-width: 560px) { .home-page .main-nav__item { font-size: 11px; letter-spacing: .02em; } }

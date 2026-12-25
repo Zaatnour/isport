@@ -147,7 +147,7 @@ function Home(props) {
             {mode === "noPreferences" && (
               <p className="state-box">
                 Choisissez vos sports préférés pour des recommandations personnalisées.{" "}
-                <button type="button" className="btn btn--primary" onClick={() => navigate("profile")}>
+                <button type="button" className="btn btn--primary" onClick={() => props.onNavigate?.("profile", { open: "sport" })}>
                   Choisir mes sports
                 </button>
               </p>

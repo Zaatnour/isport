@@ -1,8 +1,14 @@
-function ProfileStats(props) {
+function ProfileStats({ created, joined }) {
   return (
-    <div>
-      <p>Événements créés : {props.created}</p>
-      <p>Événements auxquels je participe : {props.joined}</p>
+    <div className="stats">
+      <div className="stat">
+        <strong>{created}</strong>
+        <span>Événements créés</span>
+      </div>
+      <div className="stat">
+        <strong>{joined}</strong>
+        <span>Participations (hors annulés)</span>
+      </div>
     </div>
   );
 }

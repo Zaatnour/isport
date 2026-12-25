@@ -1,5 +1,6 @@
 package com.isport.participation.service;
 
+import com.isport.event.entity.EventStatus;
 import com.isport.participation.dto.ParticipantInfo;
 import com.isport.participation.entity.Participation;
 import com.isport.participation.entity.ParticipationStatus;
@@ -57,7 +58,8 @@ public class ParticipationQueryService {
     /** Statistiques du profil : nombre d'événements auxquels l'utilisateur participe. */
     @Transactional(readOnly = true)
     public long countJoinedBy(Long userId) {
-        return participationRepository.countByUserIdAndStatus(userId, ParticipationStatus.JOINED);
+        return participationRepository.countByUserIdAndStatusAndEvent_Status(
+                userId, ParticipationStatus.JOINED, EventStatus.ACTIVE);
     }
 
     /** Historique du profil : toutes les participations (JOINED et LEFT), événement déjà chargé. */

@@ -1,5 +1,6 @@
 package com.isport.preferences.controller;
 
+import com.isport.event.service.SportService;
 import com.isport.common.security.AuthenticatedUser;
 import com.isport.preferences.dto.FavoriteSportsRequest;
 import com.isport.preferences.service.PreferencesService;
@@ -20,6 +21,13 @@ import java.util.List;
 public class PreferencesController {
 
     private final PreferencesService preferencesService;
+    private final SportService sportService;
+
+    /** Tous les sports disponibles (table sports). */
+    @GetMapping("/options")
+    public List<String> options() {
+        return sportService.allNames();
+    }
 
     @GetMapping
     public List<String> get(@AuthenticationPrincipal AuthenticatedUser user) {

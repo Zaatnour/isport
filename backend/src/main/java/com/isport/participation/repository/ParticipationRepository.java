@@ -39,7 +39,7 @@ public interface ParticipationRepository extends JpaRepository<Participation, Lo
 
     long countByEventIdAndStatus(Long eventId, ParticipationStatus status);
 
-    long countByUserIdAndStatus(Long userId, ParticipationStatus status);
+    long countByUserIdAndStatusAndEvent_Status(Long userId, ParticipationStatus status, EventStatus eventStatus);
 
     /** « Mes participations » : événements à venir, non annulés, auxquels l'utilisateur est inscrit. */
     @Query("select e from Participation p join p.event e join fetch e.sport "
