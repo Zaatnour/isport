@@ -16,6 +16,7 @@ import com.isport.participation.entity.ActivityAction;
 import com.isport.participation.service.ActivityLogService;
 import com.isport.participation.service.ParticipationQueryService;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.LockModeType;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
@@ -91,6 +92,8 @@ public class EventService {
     /** US-07 / US-18 : annulation réservée à l'organisateur ; les participants sont notifiés. */
     @Transactional
     public EventResponse cancel(Long eventId, Long currentUserId) {
+        // Même verrou que join() : aucune inscription ne peut passer pendant l'annulation
+        entityManager.find(Event.class, eventId, LockModeType.PESSIMISTIC_WRITE);
         Event event = findOrThrow(eventId);
 
         if (!event.getOrganizer().getId().equals(currentUserId)) {

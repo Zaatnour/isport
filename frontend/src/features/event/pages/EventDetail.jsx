@@ -7,6 +7,7 @@ import { joinEvent, leaveEvent } from "../../participation/api/participationApi"
 import { describeJoinError } from "../../home/utils/joinErrors";
 import EventMap from "../components/EventMap";
 import ChatPanel from "../../communication/components/ChatPanel";
+import "../event-detail.css";
 
 function statusText(event) {
   if (event.cancelled) return "Annulé";
@@ -95,13 +96,12 @@ function EventDetail(props) {
         <AsyncContent loading={eventQuery.loading && !event} error={eventQuery.error} onRetry={eventQuery.reload}>
           {event && (
             <>
+              <div className="event-detail__grid">
+                <div className="event-detail__card event-detail__info">
               <header className="event-detail__header">
                 <h1>{event.title}</h1>
                 <span className={`event-detail__status${open ? " is-open" : ""}`}>{statusText(event)}</span>
               </header>
-
-              <div className="event-detail__grid">
-                <div className="event-detail__card">
                   <dl>
                     <div><dt>Sport</dt><dd>{event.sport}</dd></div>
                     <div><dt>Date et heure</dt><dd>{formatDay(event.date)}{event.time && ` à ${event.time}`}</dd></div>
@@ -128,7 +128,7 @@ function EventDetail(props) {
                   {event.isOrganizer ? (
                     <p><strong>Vous organisez cet événement.</strong></p>
                   ) : (
-                    <div>
+                    <div className="event-detail__actions">
                       {open && event.participating && (
                         <button type="button" className="btn btn--secondary" disabled={action.pending} onClick={handleLeave}>
                           Quitter l'événement
