@@ -1,30 +1,21 @@
 import { useApi } from "../../../shared/hooks/useApi";
 import AsyncContent from "../../../shared/components/AsyncContent";
 import { getHistory } from "../api/profileApi";
-
-function statusLabel(item) {
-  if (item.cancelled) return "Annulé";
-  if (item.left) return "Quitté";
-  return item.past ? "Passé" : "À venir";
-}
+import EventTile from "../components/EventTile";
+import "../profile.css";
 
 function HistorySection(props) {
   return (
     <section>
       <h2>{props.title}</h2>
       {props.items.length === 0 ? (
-        <p>Aucun événement.</p>
+        <p className="state-box">Aucun événement.</p>
       ) : (
-        <ul>
+        <div className="tiles">
           {props.items.map((item) => (
-            <li key={`${item.id}-${item.role}`}>
-              <button type="button" onClick={() => props.onOpen(item)}>
-                <strong>{item.title}</strong> — {item.sport} — {item.date} {item.time && `à ${item.time}`}
-                {" "}— {item.role === "ORGANIZER" ? "Organisateur" : "Participant"} — {statusLabel(item)}
-              </button>
-            </li>
+            <EventTile key={`${item.id}-${item.role}`} event={item} showOrganizer onOpen={props.onOpen} />
           ))}
-        </ul>
+        </div>
       )}
     </section>
   );

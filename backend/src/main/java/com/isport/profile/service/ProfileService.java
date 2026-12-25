@@ -64,6 +64,11 @@ public class ProfileService {
         return new PhotoResponse(newUrl);
     }
 
+    @Transactional
+    public void updateProfile(Long userId, String username, String bio) {
+        userService.updateProfile(userId, username, bio);
+    }
+
     /** US-20 */
     @Transactional
     public void changePassword(Long userId, String currentPassword, String newPassword) {

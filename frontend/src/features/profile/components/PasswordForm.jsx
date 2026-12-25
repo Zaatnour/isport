@@ -17,7 +17,8 @@ function PasswordForm() {
     const err = {};
     if (!current) err.current = "Veuillez introduire votre mot de passe actuel";
     if (!next) err.next = "Veuillez introduire le nouveau mot de passe";
-    else if (next.length < 8) err.next = "Le mot de passe doit contenir au moins 8 caractères";
+    else if (!/^(?=.*[A-Z])(?=.*[0-9])(?=.*[^a-zA-Z0-9]).{8,100}$/.test(next))
+      err.next = "8 caractères minimum, avec une majuscule, un chiffre et un caractère spécial";
     if (confirmation !== next) err.confirmation = "Les mots de passe ne correspondent pas";
     setErrors(err);
     if (Object.keys(err).length > 0) return;
@@ -30,8 +31,10 @@ function PasswordForm() {
       setConfirmation("");
       setSuccess(true);
     } catch (error) {
-      if (error && (error.status === 400 || error.status === 403)) {
+      if (error.status === 403) {
         setErrors({ current: "Le mot de passe actuel est incorrect." });
+      } else if (error.data?.code === "SAME_PASSWORD") {
+        setErrors({ next: "Le nouveau mot de passe doit être différent de l'actuel." });
       } else if (error && error.status === 401) {
         setErrors({ serveur: "Votre session a expiré. Veuillez vous reconnecter." });
       } else {
@@ -43,8 +46,6 @@ function PasswordForm() {
 
   return (
     <form onSubmit={handleSubmit} noValidate>
-      <h3>Modifier mon mot de passe</h3>
-
       <div>
         <label htmlFor="current-password">Mot de passe actuel</label>
         <input id="current-password" type="password" value={current} onChange={(e) => setCurrent(e.target.value)} />
