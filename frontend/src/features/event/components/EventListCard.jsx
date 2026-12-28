@@ -1,4 +1,16 @@
 import ImagePlaceholder from "../../home/components/ImagePlaceholder";
+import "./event-card-image.css";
+
+// Photo affichée selon le sport (fichiers dans public/images/sports).
+const SPORT_IMAGES = {
+  Football: "/images/sports/football.jpg",
+  Basketball: "/images/sports/basketball.jpg",
+  Tennis: "/images/sports/tennis.jpg",
+  Volleyball: "/images/sports/volleyball.jpg",
+  Running: "/images/sports/running.jpg",
+  Handball: "/images/sports/handball.jpg",
+  Cyclisme: "/images/sports/cyclisme.jpg",
+};
 
 function placesText(event) {
   if (event.cancelled) return "Annulé";
@@ -21,7 +33,7 @@ function EventListCard(props) {
 
   return (
     <article>
-      <ImagePlaceholder slot="event-image" />
+      <ImagePlaceholder slot="event-image" src={SPORT_IMAGES[event.sport]} alt={event.sport} className="event-photo" />
       <h3>{event.title}</h3>
       <p>{event.sport}</p>
       <p>

@@ -1,0 +1,1 @@
+.home-page div > article:not(.event-card) .image-slot.event-photo { width: calc(100% + 40px); height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
